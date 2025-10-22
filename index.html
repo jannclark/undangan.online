@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Undangan Seminar — Kecerdasan Buatan / AI </title>
+  <meta name="description" content="Undangan online untuk seminar — tema elegan warna hitam dan emas, responsif dan interaktif." />
+  <style>
+    /* ---------- Palette & base ---------- */
+    :root{
+      --bg:#070707; /* near black */
+      --panel:#0f0f10;
+      --gold:#d4af37; /* classic gold */
+      --muted:#cfc7b0;
+      --glass: rgba(255,255,255,0.03);
+      --accent: linear-gradient(90deg, rgba(212,175,55,1) 0%, rgba(255,223,122,1) 100%);
+      --radius:16px;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(212,175,55,0.04), transparent 8%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(212,175,55,0.03), transparent 6%),
+                  var(--bg);
+      color:var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding-bottom:60px;
+    }
+
+    /* ---------- Container ---------- */
+    .container{max-width:1000px;margin:48px auto;padding:28px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(0,0,0,0.7);border:1px solid rgba(212,175,55,0.08);}
+
+    /* ---------- Header ---------- */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{
+      width:64px;height:64px;border-radius:12px;background:conic-gradient(from 180deg at 50% 50%, rgba(212,175,55,0.2), rgba(212,175,55,0.4));display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,175,55,0.14);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+    .logo svg{fill:var(--gold);width:36px;height:36px;filter:drop-shadow(0 2px 6px rgba(212,175,55,0.08))}
+    h1{margin:0;font-size:18px;color:#fff}
+    p.lead{margin:0;font-size:13px;color:var(--muted)}
+
+    /* ---------- Nav ---------- */
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:14px}
+    nav a:hover{background:var(--glass);color:#fff}
+    .cta{background:linear-gradient(90deg,#b98e1e,#efc96b);color:#111;padding:8px 14px;border-radius:10px;font-weight:600}
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:26px;align-items:center;padding:18px 0}
+    .hero .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .title{font-size:28px;color:#fff;margin:0 0 6px}
+    .subtitle{color:var(--muted);margin:0 0 16px}
+
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(212,175,55,0.08);color:var(--gold);font-weight:600;margin-bottom:12px}
+
+    /* ---------- Details card ---------- */
+    .info{display:flex;flex-direction:column;gap:10px}
+    .row{display:flex;gap:12px;align-items:center}
+    .ico{width:44px;height:44px;border-radius:10px;background:linear-gradient(180deg, rgba(212,175,55,0.12), rgba(212,175,55,0.06));display:flex;align-items:center;justify-content:center;border:1px solid rgba(212,175,55,0.06)}
+    .info .strong{color:#fff;font-weight:700}
+
+    /* ---------- Speakers & schedule ---------- */
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .speaker{display:flex;gap:12px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,#222,#111);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:700}
+    .speaker h4{margin:0;color:#fff}
+    .speaker p{margin:0;color:var(--muted);font-size:13px}
+
+    /* ---------- RSVP box ---------- */
+    .rsvp{position:relative;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(212,175,55,0.02), rgba(212,175,55,0.01));border:1px solid rgba(212,175,55,0.04)}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=text], input[type=email], textarea, select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);outline:none}
+    input::placeholder, textarea::placeholder{color:rgba(207,199,176,0.5)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn-gold{background:var(--accent);border:1px solid rgba(255,255,255,0.06);color:#111}
+
+    /* ---------- Footer ---------- */
+    footer{margin-top:18px;text-align:center;color:rgba(207,199,176,0.7);font-size:13px}
+
+    /* ---------- Subtle gold shimmer ---------- */
+    .shimmer{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.12), rgba(255,255,255,0.02));background-size:200% 100%;animation:shine 3.2s linear infinite}
+    @keyframes shine{from{background-position:200% 0}to{background-position:-100% 0}}
+
+    /* ---------- Tiny decorations ---------- */
+    .ribbon{position:absolute;right:-8px;top:-8px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#b98e1e,#efc96b);color:#111;font-weight:800;transform:rotate(6deg);box-shadow:0 8px 24px rgba(0,0,0,0.5)}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    /* ---------- Smooth scroll & anchors ---------- */
+    :target{outline: none}
+    a.smooth{scroll-behavior:smooth}
+
+    /* ---------- Toast ---------- */
+    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;padding:12px 18px;border-radius:10px;background:rgba(30,30,30,0.9);color:#fff;display:none;z-index:60}
+
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+        <div>
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <!-- simple monogram -->
+          <svg viewBox="0 0 24 24" aria-hidden focusable="false"><path d="M3 3h18v18H3z" opacity="0"/><path d="M7 17V7h3l3 5 3-5h3v10h-2V9.9L13 15l-1.9-3.1V17z"/></svg>
+        </div>
+        <div>
+          <h1>Seminar Inspirasi: Memimpin di Era Digital</h1>
+          <p class="lead">Rangkaian seminar eksklusif — wawasan praktis dari pakar industri</p>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <a href="#beranda" class="smooth">Beranda</a>
+        <a href="#pembicara" class="smooth">Pembicara</a>
+        <a href="#jadwal" class="smooth">Jadwal</a>
+        <a href="#lokasi" class="smooth">Lokasi</a>
+        <a href="#rsvp" class="cta" id="rsvpBtn">RSVP</a>
+      </nav>
+    </header>
+
+    <section id="beranda" class="hero">
+      <div class="panel">
+        <span class="tag">Seminar • Gratis</span>
+        <h2 class="title">Menjadi Pemimpin Produktif di Era Transformasi Digital</h2>
+        <p class="subtitle">Pelajari strategi, teknologi, dan pola pikir untuk memimpin tim & organisasi yang adaptif — dari praktisi terkemuka.</p>
+
+        <div class="info">
+          <div class="row">
+            <div class="ico" aria-hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l4 4-4 4-4-4 4-4zm0 6l4 4-4 4-4-4 4-4z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <div class="strong">Tanggal & Waktu</div>
+              <div>Sabtu, 15 November 2025 • 09:00 — 12:00 WIB</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="ico" aria-hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM11 6h2v6h-2zM11 14h2v2h-2z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <div class="strong">Tempat</div>
+              <div>Aula SMK Media Informatika Jl. Lestari II No.99, RT.4/RW.2, South Petukangan, Pesanggrahan, South Jakarta City, Jakarta 12270</div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="ico" aria-hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <div class="strong">Dresscode</div>
+              <div>Batik Dan Celana Hitam</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:16px;display:flex;gap:8px;align-items:center">
+          <button class="btn btn-gold" id="addCal">Tambah ke Kalender</button>
+          <a href="#rsvp" class="btn" style="background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);border-radius:10px;padding:10px 12px">Lihat Detail & RSVP</a>
+        </div>
+
+      </div>
+
+      <aside class="panel rsvp" id="rsvp">
+        <div class="ribbon">Eksklusif</div>
+        <h3 style="margin-top:0;color:#fff">Konfirmasi Kehadiran</h3>
+        <p style="margin-top:0;color:var(--muted);font-size:13px">Isi form di bawah untuk mengamankan tempat Anda. Tempat terbatas.</p>
+
+        <form id="rsvpForm" autocomplete="on">
+          <label for="name">Nama lengkap</label>
+          <input id="name" name="name" type="text" placeholder="Nama Anda" required />
+
+          <label for="email" style="margin-top:10px">Email</label>
+          <input id="email" name="email" type="email" placeholder="email@contoh.com" required />
+
+          <label for="org" style="margin-top:10px">Jurusan / Kelas</label>
+          <input id="org" name="org" type="text" placeholder="Jurusan / Kelas" />
+
+          <label for="attendance" style="margin-top:10px">Kehadiran</label>
+          <select id="attendance" name="attendance">
+            <option>Hadir secara langsung</option>
+            <option>Ikut online (link dibagikan via email)</option>
+          </select>
+
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+            <button type="submit" class="btn btn-gold">Kirim RSVP</button>
+          </div>
+        </form>
+
+        <div style="font-size:12px;color:rgba(207,199,176,0.8);margin-top:10px">Anda akan menerima konfirmasi & petunjuk lokasi lewat email.</div>
+      </aside>
+    </section>
+
+    <section id="pembicara" style="margin-top:6px">
+      <div class="grid">
+        <div class="card">
+          <h3 style="margin-top:0;color:#fff">Pembicara Utama</h3>
+          <div class="speaker" style="margin-top:12px">
+            <div class="avatar">FMA</div>
+            <div>
+              <h4> Drs. Raden Fauzan Musthafa Anwar M.TI </h4>
+              <p>CEO, TechForward — Ahli digital transformation & kepemimpinan</p>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <strong style="color:var(--muted)">Topik:</strong>
+            <p style="margin:6px 0 0">Kepemimpinan adaptif: mengelola tim hybrid dan mempercepat inovasi.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;color:#fff">Pembicara Panel</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+            <div class="speaker"><div class="avatar">RAR</div><div><h4>Raditya Alif Rakha</h4><p>Head of Product — Startup XYZ</p></div></div>
+            <div class="speaker"><div class="avatar">ANH</div><div><h4>Adly Naufal Hafiz.</h4><p>Chief People Officer — Perusahaan ABC</p></div></div>
+            <div class="speaker"><div class="avatar">SKM</div><div><h4>Siti Kholifah Muzaroah</h4><p>Chief People Officer — Perusahaan BKK</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3 style="margin-top:0;color:#fff">Jadwal Singkat</h3>
+        <ol style="margin:8px 0 0;padding-left:18px;color:var(--muted)">
+          <li>09:00 — Pembukaan & sambutan</li>
+          <li>09:20 — Keynote:Drs. Raden Fauzan Musthafa Anwar M.TI </li>
+          <li>10:00 — Panel diskusi</li>
+          <li>11:00 — Q&A & penutupan</li>
+        </ol>
+      </div>
+
+    </section>
+
+    <section id="lokasi" style="margin-top:14px">
+      <div class="card">
+        <h3 style="margin-top:0;color:#fff">Lokasi & Akses</h3>
+        <p style="color:var(--muted)">Gedung Inovasi, Auditorium Utama — Parkir tersedia di basement. Akses dengan TransJakarta dan kereta lokal. Alamat lengkap: Jl. Lestari II No.99, RT.4/RW.2, South Petukangan, Pesanggrahan, South Jakarta City, Jakarta 12270.</p>
+        <div style="height:220px;border-radius:12px;overflow:hidden;margin-top:12px;background:#060606;display:flex;align-items:center;justify-content:center;color:rgba(207,199,176,0.35);border:1px solid rgba(255,255,255,0.02)"><iframe src="https://www.google.com/maps?q=SMK+Media+Informatika,+Petukangan,+Jakarta&output=embed"
+            width="100%" height="250" style="border:1px solid rgba(212,175,55,0.2);border-radius:12px;">
+          </iframe></div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="margin-top:18px">© 2025 Seminar Inspirasi — Diselenggarakan oleh Komunitas Inovasi</div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Terima kasih! RSVP telah dikirim.</div>
+
+  <script>
+    // Smooth behavior polyfill for older browsers
+    (function(){document.documentElement.style.scrollBehavior='smooth';})();
+
+    // Simple toast helper
+    function showToast(msg, dur=3500){const t=document.getElementById('toast');t.textContent=msg; t.style.display='block'; t.style.opacity='1'; clearTimeout(t._hide); t._hide=setTimeout(()=>{t.style.opacity='0'; t.style.display='none'}, dur)}
+
+    // RSVP form handling (client-side demo)
+    document.getElementById('rsvpForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){ showToast('Mohon lengkapi nama & email'); return }
+
+      // fake server call: store in localStorage (demo)
+      const list = JSON.parse(localStorage.getItem('rsvpList')||'[]');
+      list.push({name,email,org:document.getElementById('org').value||'',when:new Date().toISOString()});
+      localStorage.setItem('rsvpList', JSON.stringify(list));
+
+      showToast('Terima kasih! Konfirmasi terkirim.');
+      this.reset();
+    });
+
+    // Add to calendar - creates a simple .ics file
+    document.getElementById('addCal').addEventListener('click', function(){
+      const title = 'Seminar: Menjadi Pemimpin Produktif di Era Digital';
+      const start = new Date('2025-11-15T09:00:00');
+      const end = new Date('2025-11-15T12:00:00');
+      function toICSDate(d){return d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'}
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Seminar Inspirasi//ID',
+        'BEGIN:VEVENT',
+        'UID:'+Date.now()+'@seminar.example',
+        'DTSTAMP:'+toICSDate(new Date()),
+        'DTSTART:'+toICSDate(start),
+        'DTEND:'+toICSDate(end),
+        'SUMMARY:'+title,
+        'LOCATION:Aula SMK Media Informatika, Jl. Lestari II No.99, RT.4/RW.2, South Petukangan, Pesanggrahan, South Jakarta City, Jakarta 12270',
+        'DESCRIPTION:Konfirmasi kehadiran diperlukan – silakan RSVP melalui undangan online.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], {type:'text/calendar;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='seminar-inspirasi.ics'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      showToast('File kalender diunduh.');
+    });
+
+    // Open RSVP via nav CTA
+    document.getElementById('rsvpBtn').addEventListener('click', function(e){
+      e.preventDefault(); location.hash = '#rsvp';
+      document.getElementById('name').focus();
+    });
+
+    // Accessibility: focus styles for keyboard users
+    document.addEventListener('keydown', function(e){ if(e.key==='Tab') document.body.classList.add('show-focus') });
+
+  </script>
+</body>
+</html>
